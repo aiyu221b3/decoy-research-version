@@ -81,3 +81,7 @@ In the [matched 100k crossover](manuscript/tables/table2_crossover_100k.tex), sw
 ```
 
 The project code is distributed under the [MIT licence](LICENSE). The [Inter fonts](manuscript/fonts/inter_static/OFL.txt) and [bibliography style](manuscript/decoynat.bst) carry their own licence notices.
+
+## Credits
+
+GPT 6.3 Astra for cleaning up the mess to make the repo navigable (removing extra unnecessary tests) which did not end up concerning the paper & writing the repo guides.
