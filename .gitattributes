@@ -1,0 +1,10 @@
+# Training protocol fingerprints include the original Python file bytes.
+*.py -text
+*.csv -text
+*.pdf binary
+*.ttf binary
+*.png binary
+*.gz binary
+*.md text eol=lf
+*.tex text eol=lf
+*.sh text eol=lf
