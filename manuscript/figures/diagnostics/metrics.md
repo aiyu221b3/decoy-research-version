@@ -197,8 +197,9 @@ A larger divergence means the roles choose more distinct actions. How well a par
 The margin is the largest legal action value minus the second largest. The plotted median uses keys with at least two legal entries satisfying $|Q|>10^{-12}$. To measure action changes, restrict to shared keys $S$ meeting that criterion in both tables.
 
 $$
-\text{flip rate}=\frac{1}{|S|}\sum_{z\in S}\mathbf 1\{a_1^*(z)\ne a_2^*(z)\}.
+\text{flip rate} = \frac{1}{|S|} \sum_{z \in S} \mathbf{1}\lbrace a_1^{(z)} \ne a_2^{(z)} \rbrace.
 $$
+
 
 The diagnostic takes the first legal maximum for a reproducible comparison. The acting policy randomises ties. A family change ignores the target, so a switch from accusing one Trader to accusing another is an action change within the same family.
 
