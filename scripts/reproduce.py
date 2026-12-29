@@ -25,7 +25,7 @@ def prepare(folder, *, data=False, manuscript=False):
     if manuscript:
         for name in ("tables", "fonts"):
             shutil.copytree(ROOT / "manuscript" / name, folder / "manuscript" / name)
-        for name in ("main.tex", "decoynat.bst", "references.bib", "supplement/frozen_checks.tex",
+        for name in ("decoynat.bst", "references.bib", "supplement/frozen_checks.tex",
                      "figures/diagnostics/README.md", "figures/diagnostics/metrics.md"):
             target = folder / "manuscript" / name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -69,7 +69,7 @@ def figures(folder, paper=False):
         raise RuntimeError("Expected six figure PDFs")
     print("Figures:", images, flush=True)
     if paper:
-        for name in ("main", "supplement/frozen_checks"):
+        for name in ("supplement/frozen_checks"):
             subprocess.run(["latexmk", "-pdf", "-halt-on-error", "-interaction=nonstopmode",
                             "-outdir=build", name + ".tex"], cwd=folder / "manuscript", check=True)
         print("PDFs:", folder / "manuscript/build", flush=True)
@@ -137,7 +137,7 @@ def main():
                 shutil.copytree(folder / "manuscript/figures/paper", output, dirs_exist_ok=True)
                 print("Saved figures in", output)
                 if args.task == "paper":
-                    for name in ("main.pdf", "frozen_checks.pdf"):
+                    for name in ("frozen_checks.pdf"):
                         shutil.copy2(folder / "manuscript/build" / name, BUILD / name)
                         print("Saved", BUILD / name)
     else:
