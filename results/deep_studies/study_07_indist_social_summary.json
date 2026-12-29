@@ -1,0 +1,222 @@
+[
+  {
+    "agent_tag": "joint_self",
+    "mode": "permute_social_indist",
+    "metric": "fraudster_catch_rate",
+    "mean_delta": -0.05499999999999998,
+    "ci95_delta": 0.016720590991207544,
+    "t": -7.441043442742321,
+    "p": 3.929098911190981e-05,
+    "pos": 0,
+    "neg": 10
+  },
+  {
+    "agent_tag": "joint_self",
+    "mode": "permute_social_indist",
+    "metric": "timeout_rate",
+    "mean_delta": -0.0036999999999999963,
+    "ci95_delta": 0.011726908692604388,
+    "t": -0.7137415086749931,
+    "p": 0.49347940873271867,
+    "pos": 5,
+    "neg": 5
+  },
+  {
+    "agent_tag": "joint_self",
+    "mode": "permute_social_indist",
+    "metric": "conditional_fraudster_rate",
+    "mean_delta": -0.07278573199480214,
+    "ci95_delta": 0.017576148698438387,
+    "t": -9.367966088963577,
+    "p": 6.144540627616168e-06,
+    "pos": 0,
+    "neg": 10
+  },
+  {
+    "agent_tag": "joint_self",
+    "mode": "permute_social_indist",
+    "metric": "mean_reward",
+    "mean_delta": -0.9233,
+    "ci95_delta": 0.25098258504601234,
+    "t": -8.32189097115512,
+    "p": 1.61292213093871e-05,
+    "pos": 0,
+    "neg": 10
+  },
+  {
+    "agent_tag": "joint_self",
+    "mode": "permute_social_indist",
+    "metric": "unseen_step_rate_all",
+    "mean_delta": 0.1492193415037179,
+    "ci95_delta": 0.01645478271437611,
+    "t": 20.514254613386765,
+    "p": 7.257188538021045e-09,
+    "pos": 10,
+    "neg": 0
+  },
+  {
+    "agent_tag": "joint_self",
+    "mode": "permute_social_kind_only",
+    "metric": "fraudster_catch_rate",
+    "mean_delta": -0.03745,
+    "ci95_delta": 0.013578649534823264,
+    "t": -6.239043546232555,
+    "p": 0.0001516061060986635,
+    "pos": 0,
+    "neg": 10
+  },
+  {
+    "agent_tag": "joint_self",
+    "mode": "permute_social_kind_only",
+    "metric": "timeout_rate",
+    "mean_delta": -0.0010999999999999968,
+    "ci95_delta": 0.009534812796732847,
+    "t": -0.26097763344978014,
+    "p": 0.7999833360880854,
+    "pos": 5,
+    "neg": 5
+  },
+  {
+    "agent_tag": "joint_self",
+    "mode": "permute_social_kind_only",
+    "metric": "conditional_fraudster_rate",
+    "mean_delta": -0.048213825155679804,
+    "ci95_delta": 0.016316148247293053,
+    "t": -6.684619940243326,
+    "p": 9.010257597056859e-05,
+    "pos": 0,
+    "neg": 10
+  },
+  {
+    "agent_tag": "joint_self",
+    "mode": "permute_social_kind_only",
+    "metric": "mean_reward",
+    "mean_delta": -0.6304500000000001,
+    "ci95_delta": 0.21663050096456715,
+    "t": -6.58345420859918,
+    "p": 0.00010118545257874141,
+    "pos": 0,
+    "neg": 10
+  },
+  {
+    "agent_tag": "joint_self",
+    "mode": "permute_social_kind_only",
+    "metric": "unseen_step_rate_all",
+    "mean_delta": 0.09569249148896883,
+    "ci95_delta": 0.020921818985147538,
+    "t": 10.346684253479623,
+    "p": 2.6925404897859367e-06,
+    "pos": 10,
+    "neg": 0
+  },
+  {
+    "agent_tag": "fresh_br",
+    "mode": "permute_social_indist",
+    "metric": "fraudster_catch_rate",
+    "mean_delta": -0.18325,
+    "ci95_delta": 0.038781776393937324,
+    "t": -10.689048791163039,
+    "p": 2.049449163090166e-06,
+    "pos": 0,
+    "neg": 10
+  },
+  {
+    "agent_tag": "fresh_br",
+    "mode": "permute_social_indist",
+    "metric": "timeout_rate",
+    "mean_delta": 0.10629999999999999,
+    "ci95_delta": 0.018866535399510973,
+    "t": 12.7457056271011,
+    "p": 4.6000362356164484e-07,
+    "pos": 10,
+    "neg": 0
+  },
+  {
+    "agent_tag": "fresh_br",
+    "mode": "permute_social_indist",
+    "metric": "conditional_fraudster_rate",
+    "mean_delta": -0.09779111184608807,
+    "ci95_delta": 0.028511830446956,
+    "t": -7.7588446849173245,
+    "p": 2.824303287369445e-05,
+    "pos": 0,
+    "neg": 10
+  },
+  {
+    "agent_tag": "fresh_br",
+    "mode": "permute_social_indist",
+    "metric": "mean_reward",
+    "mean_delta": -2.4451,
+    "ci95_delta": 0.5546245947954251,
+    "t": -9.97287269742895,
+    "p": 3.660047549602312e-06,
+    "pos": 0,
+    "neg": 10
+  },
+  {
+    "agent_tag": "fresh_br",
+    "mode": "permute_social_indist",
+    "metric": "unseen_step_rate_all",
+    "mean_delta": 0.12156893122894956,
+    "ci95_delta": 0.03251491961028643,
+    "t": 8.457902767389559,
+    "p": 1.4151080392154473e-05,
+    "pos": 10,
+    "neg": 0
+  },
+  {
+    "agent_tag": "fresh_br",
+    "mode": "permute_social_kind_only",
+    "metric": "fraudster_catch_rate",
+    "mean_delta": -0.12450000000000001,
+    "ci95_delta": 0.0342820279732096,
+    "t": -8.215341489962869,
+    "p": 1.7891425745111246e-05,
+    "pos": 0,
+    "neg": 10
+  },
+  {
+    "agent_tag": "fresh_br",
+    "mode": "permute_social_kind_only",
+    "metric": "timeout_rate",
+    "mean_delta": 0.07625,
+    "ci95_delta": 0.019427095532811467,
+    "t": 8.878809669311417,
+    "p": 9.538162847656135e-06,
+    "pos": 10,
+    "neg": 0
+  },
+  {
+    "agent_tag": "fresh_br",
+    "mode": "permute_social_kind_only",
+    "metric": "conditional_fraudster_rate",
+    "mean_delta": -0.059639517932735045,
+    "ci95_delta": 0.02270633484761317,
+    "t": -5.941688237348898,
+    "p": 0.00021755959373834975,
+    "pos": 0,
+    "neg": 10
+  },
+  {
+    "agent_tag": "fresh_br",
+    "mode": "permute_social_kind_only",
+    "metric": "mean_reward",
+    "mean_delta": -1.6242,
+    "ci95_delta": 0.46651470426237773,
+    "t": -7.875841061915165,
+    "p": 2.507569949270122e-05,
+    "pos": 0,
+    "neg": 10
+  },
+  {
+    "agent_tag": "fresh_br",
+    "mode": "permute_social_kind_only",
+    "metric": "unseen_step_rate_all",
+    "mean_delta": 0.07595502932407051,
+    "ci95_delta": 0.018080261463243007,
+    "t": 9.503303588020929,
+    "p": 5.458982277144223e-06,
+    "pos": 10,
+    "neg": 0
+  }
+]
