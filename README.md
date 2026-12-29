@@ -2,7 +2,7 @@
 
 **When Accusations Crowd Out Decisions in Multi-Agent Reinforcement Learning**
 
-[Ayushi Bhattacharya · alphaXiv preprint](https://www.alphaxiv.org/abs/2612.decoy-marl) · [28 diagnostic graphs](manuscript/figures/diagnostics/README.md) · [Formula guide](manuscript/figures/diagnostics/metrics.md) · [Experiment guide](MANIFEST.md) · [Paper source](manuscript/main.tex) · [Supplement](manuscript/supplement/frozen_checks.pdf)
+[Ayushi Bhattacharya · alphaXiv preprint](https://www.alphaxiv.org/abs/2612.decoy-marl) · [28 diagnostic graphs](manuscript/figures/diagnostics/README.md) · [Formula guide](manuscript/figures/diagnostics/metrics.md) · [Experiment guide](MANIFEST.md) · [Supplement](manuscript/supplement/frozen_checks.pdf)
 
 An Investigator has ten budget units to identify a Fraudster among three Traders. An accusation elicits a reply and sets the only legal vote target. A final accusation can reveal something useful and leave the Investigator unable to vote.
 
@@ -19,7 +19,7 @@ The [six paper figures](manuscript/figures/paper/README.md) give the main result
 | When can the register first advise the Trickster? | [Win register traces](manuscript/figures/diagnostics/README.md#figure-17) |
 | What changes when the Investigator learns from full returns? | [Learning-rule comparison](manuscript/figures/diagnostics/README.md#figure-25) · [Detection decomposition](manuscript/figures/diagnostics/metrics.md#learner-crossover) |
 
-## Reproduce the paper
+## Reproduce the results
 
 Run from the repository root. The tested setup uses Python 3.11 on Linux. The training and budget scripts use POSIX multiprocessing. Use Linux or WSL for the complete workflow.
 
@@ -38,11 +38,11 @@ The last command includes pytest, environment and action checks, a verification 
 | `python scripts/reproduce.py smoke` | Run all 18 short experiments from scratch, then compare the budget implementation with the reference learners. |
 | `python scripts/reproduce.py figures` | Regenerate all six paper figures under `build/figures/inter/` using the bundled data and static Inter fonts. |
 | `python scripts/reproduce.py gallery` | Rebuild the 28 diagnostic graphs, Markdown gallery and combined PDF in `build/figures/diagnostics/`. |
-| `python scripts/reproduce.py paper` | Regenerate the figures and compile `build/main.pdf` and `build/frozen_checks.pdf`. |
+| `python scripts/reproduce.py paper` | Regenerate the paper figures and compile the standalone supplement. 
 | `python scripts/reproduce.py train --workers 4` | Run the full experiments and budget ablation in `build/training/`. |
 | `python scripts/reproduce.py studies --workers 4` | Analyse the newly trained policies, run the replays and verify the regenerated results. |
 
-The PDF build requires `latexmk`, pdfLaTeX, BibTeX and a TeX installation with Libertinus, Inter and TikZ. The other commands need only the Python dependencies. Full training uses millions of episodes and several GB of disk. See [the run order and restart instructions](MANIFEST.md) before starting.
+The PDF build requires `latexmk`, pdfLaTeX, and a TeX installation with Libertinus, Inter and TikZ. The other commands need only the Python dependencies. Full training uses millions of episodes and several GB of disk. See [the run order and restart instructions](MANIFEST.md) before starting.
 
 ## Reading the results
 
@@ -66,7 +66,7 @@ In the [matched 100k crossover](manuscript/tables/table2_crossover_100k.tex), sw
 - [results/deep_studies/](results/deep_studies/) contains the analyses, budget timing checks and frozen-policy replays.
 - [scripts/](scripts/) contains analysis, verification, plotting and reproduction commands.
 - [tests/](tests/) checks the implementation and published results.
-- [manuscript/](manuscript/) contains the paper sources, tables, figures and supplementary checks.
+- [manuscript/](manuscript/) contains the tables, figures, bibliography and supplementary checks.
 
 ## Citation
 
