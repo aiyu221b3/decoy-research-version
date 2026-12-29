@@ -103,7 +103,6 @@ python scripts/reproduce.py studies --workers 4
 ```bash
 python -m scripts.plots.make_paper_figures
 python -m scripts.plots.make_paper_fig00_overview
-latexmk -cd -pdf -halt-on-error -outdir=build manuscript/main.tex
 ```
 
 The original checkpoint format includes pickled NumPy objects. Load only trusted checkpoints. The public results contain CSV, JSON and a gzip-compressed CSV. No pickled models are needed for the default checks.
