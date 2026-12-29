@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\caption{Matched 100k crossover and controls.
+Investigator MC reduced timeouts by \(15.05\pm3.15\) pp.
+For \(F\), paired \(p\)-values were
+\(1.04\times10^{-6}\) (Investigator),
+\(0.640\) (Traders) and \(0.248\) (interaction).}
+\label{tab:crossover100k}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Learner pairing (Inv.\ / Traders) & Catch $F$ (\%) & Timeout $\mathrm{TO}$ (\%) & Catch if vote $C$ (\%) & ACC / ep \\
+\midrule
+TD(0) Q / TD(0) Q & $69.00 \pm 4.01$ & $20.87 \pm 2.90$ & $87.08 \pm 1.97$ & $5.22 \pm 0.75$ \\
+TD(0) Q / Const.-$\alpha$ MC & $69.77 \pm 5.23$ & $19.89 \pm 3.99$ & $86.91 \pm 2.25$ & $5.10 \pm 0.80$ \\
+Historical-pool FSP (50\%) & $68.92 \pm 1.90$ & $20.25 \pm 1.88$ & $86.43 \pm 1.52$ & $5.32 \pm 0.53$ \\
+Two-timescale Q (6:1 rates) & $71.30 \pm 2.20$ & $20.39 \pm 1.86$ & $89.54 \pm 0.84$ & $5.28 \pm 0.50$ \\
+\midrule
+\rowcolor{RowTint}
+\textbf{Const.-$\alpha$ MC / TD(0) Q} & $\mathbf{90.19 \pm 0.52}$ & $\mathbf{5.10 \pm 0.35}$ & $\mathbf{95.04 \pm 0.32}$ & $\mathbf{1.82 \pm 0.04}$ \\
+\rowcolor{RowTint}
+\textbf{Const.-$\alpha$ MC / Const.-$\alpha$ MC} & $\mathbf{88.39 \pm 2.98}$ & $\mathbf{5.56 \pm 0.66}$ & $\mathbf{93.57 \pm 2.63}$ & $\mathbf{1.88 \pm 0.08}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\caption{Greedy evaluation at 500k episodes (10,000 evaluation episodes per seed). Scripted rows face fixed scripted Traders; Fresh Q and the sequential rule face frozen 500k Joint Q Traders; each joint row faces its own co-trained Traders. Values are 10-seed means $\pm$ 95\% Student-$t$ half-widths.}
+\label{tab:main500k}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Policy & Catch $F$ (\%) & Timeout $\mathrm{TO}$ (\%) & Catch if vote $C$ (\%) & ACC / ep \\
+\midrule
+Scripted Q & $99.66 \pm 0.06$ & $0.28 \pm 0.05$ & $99.94 \pm 0.02$ & $2.18 \pm 0.08$ \\
+Scripted MC ($1/N$) & $99.83 \pm 0.06$ & $0.13 \pm 0.04$ & $99.96 \pm 0.03$ & $1.75 \pm 0.05$ \\
+\midrule
+Joint TD(0) Q (canonical) & $74.64 \pm 2.65$ & $19.56 \pm 2.51$ & $92.76 \pm 0.71$ & $5.50 \pm 0.53$ \\
+Joint TD(0) Q (fixed $\alpha=0.10$) & $76.21 \pm 2.37$ & $18.45 \pm 2.23$ & $93.44 \pm 1.11$ & $5.41 \pm 0.53$ \\
+Fresh Q vs.\ frozen Joint Traders & $90.79 \pm 1.33$ & $6.00 \pm 1.09$ & $96.58 \pm 0.46$ & $2.39 \pm 0.45$ \\
+Sequential Bayes rule & $99.96 \pm 0.02$ & $0.01 \pm 0.01$ & $99.97 \pm 0.02$ & $1.00 \pm 0.00$ \\
+\midrule
+\rowcolor{RowTint}
+\textbf{Joint MC / Q (const.\ $\alpha=0.10$)} & $\mathbf{94.62 \pm 0.87}$ & $\mathbf{2.47 \pm 0.20}$ & $\mathbf{97.02 \pm 0.75}$ & $\mathbf{1.67 \pm 0.04}$ \\
+\bottomrule
+\end{tabular}
+\end{table}

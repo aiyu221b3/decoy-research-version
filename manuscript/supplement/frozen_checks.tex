@@ -1,0 +1,199 @@
+% Standalone supplement. Run from this directory with pdflatex frozen_checks.tex.
+% Study 09 numbers come from results/deep_studies/study_09/tables/.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6in,top=0.95in,bottom=0.95in,headheight=23pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,libertinus,libertinust1math}
+\let\BodySerif\rmdefault
+\usepackage[scaled=0.90,semibold]{inter}
+\let\rmdefault\BodySerif
+\usepackage{microtype,booktabs,fancyhdr,tikz}
+\usepackage{hyperref}
+\hypersetup{pdftitle={Decoy | Supplementary analyses with frozen policies},
+  pdfauthor={Ayushi Bhattacharya},hidelinks}
+\definecolor{Ink}{HTML}{26232C}
+\definecolor{Plum}{HTML}{583A82}
+\definecolor{Teal}{HTML}{106B68}
+\definecolor{Muted}{HTML}{554E60}
+\definecolor{Rule}{HTML}{D4CFDC}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\textcolor{Plum}{\textbf{Decoy}}\quad
+  \textcolor{Muted}{When Accusations Crowd Out Decisions}}
+\fancyhead[R]{\footnotesize\sffamily\textcolor{Muted}{Supplement\quad S\thepage}}
+\fancyfoot[L]{\footnotesize\sffamily\color{Muted}Ayushi Bhattacharya}
+\fancyfoot[R]{\footnotesize\sffamily\color{Muted}26 December 2026}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Rule}\leaders\hrule height 0.5pt\hfill}}
+\newcommand{\topic}[2]{{\sffamily\bfseries\large\textcolor{Plum}{#1}\enspace #2\par}}
+\newcommand{\minor}[1]{\par\smallskip{\sffamily\bfseries\color{Plum}#1}\par\nobreak}
+\newcommand{\desc}[2]{{\small\textbf{\textcolor{Plum}{#1}}\enspace #2\par}}
+\newcommand{\note}[1]{\par\vfill{\color{Rule}\hrule height 0.5pt}\par
+  {\footnotesize\color{Muted}#1\par}}
+\newcommand{\pmval}[2]{\(#1\mathbin{\pm}#2\)}
+\newcommand{\lab}{\sffamily\footnotesize}
+\raggedbottom
+\begin{document}
+\color{Ink}
+\topic{S1}{Does MC still do better against the same Traders?}
+
+In the fixed-step 500k runs in Section 7, the Fraudster concealed on \(26.53\%\)
+of market ticks against a Q Investigator and on \(5.83\%\) against a Monte Carlo
+(MC) Investigator. Could the MC Investigator simply have had an easier job?
+
+Within each seed and Trader learning rule, one group had trained with a Q
+Investigator and the other with MC. Each Investigator faced both frozen groups
+for 2,000 episodes apiece, with exploration off and ties broken uniformly.
+The four pairings shared episode seeds. The Trickster's win register stayed fixed.
+
+\minor{Swapping the Traders}
+At 100k both Q and MC Traders were available. The separate
+500k runs used Q Traders. All these runs had a fixed step size of \(0.10\).
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+\multicolumn{2}{@{}l}{Training} &
+\multicolumn{2}{c}{Trained with Q} & \multicolumn{2}{c}{Trained with MC} &
+\multicolumn{1}{r@{}}{MC gain (pp)} \\
+\cmidrule(lr){1-2}\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-7}
+Episodes & Traders & Q Inv. & MC Inv. & Q Inv. & MC Inv. & Both groups \\
+\midrule
+100k & Q  & 69.81 & 86.36 & 76.61 & 90.10 & \pmval{15.02}{2.90} \\
+100k & MC & 69.92 & 85.66 & 75.56 & 88.31 & \pmval{14.25}{3.02} \\
+500k & Q  & 76.71 & 92.40 & 84.36 & 94.95 & \pmval{13.14}{2.17} \\
+\bottomrule
+\end{tabular*}\par
+\endgroup
+\desc{Table S1.}{Detection (\%) against frozen Traders. The grouped headings identify
+the Investigator each Trader group trained with. The last column averages the two
+within-group differences before averaging over seeds.}
+
+At 100k, the gap in this evaluation was \pmval{19.34}{3.49} pp when each
+Investigator faced its own Traders. It fell by \pmval{4.71}{1.32} pp when both
+faced the same mix of Traders. The original crossover estimate of \(19.91\) pp
+uses a separate evaluation of 5,000 episodes per pairing.
+
+\minor{How much came from voting more often?}
+For each frozen group, let \(V\) denote the fraction of episodes with a vote
+and \(C\) the fraction of votes that caught the Fraudster. The change in \(F=VC\)
+is \(\bar C\,\Delta V+\bar V\,\Delta C\), where each bar denotes the midpoint
+across Investigators. The two terms were averaged within seed, giving each
+group and each available Trader rule equal weight.
+
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\lab,text=Ink,inner sep=0pt}]
+  \path[use as bounding box] (0,0) rectangle (428,83);
+  \fill[Plum] (44,69) rectangle (52,77);
+  \node[anchor=west] at (57,73) {Voting frequency};
+  \fill[Teal] (174,69) rectangle (182,77);
+  \node[anchor=west] at (187,73) {Accuracy among votes};
+  \node[anchor=east] at (426,73) {Total gain (pp)};
+  \foreach \y/\ep/\v/\c/\gain/\hw in {45/100/10.11/4.52/14.63/2.71,16/500/10.81/2.33/13.14/2.17}{
+    \node[anchor=west] at (1,\y) {\ep k};
+    \fill[Plum] (44,\y-10) rectangle ({44+18*\v},\y+10);
+    \fill[Teal] ({44+18*\v},\y-10) rectangle ({44+18*(\v+\c)},\y+10);
+    \node[text=white] at ({44+9*\v},\y) {\bfseries\v};
+    \node[text=white] at ({44+18*\v+9*\c},\y) {\bfseries\c};
+    \node[anchor=east] at (426,\y) {\bfseries\gain\(\,\pm\,\)\hw};
+  }
+\end{tikzpicture}\par
+\desc{Figure S1.}{MC minus Q in percentage points. Voting frequency contributed
+\pmval{10.11}{2.07} pp at 100k and \pmval{10.81}{1.59} pp at 500k. Its contribution
+exceeded that of accuracy in every seed at both horizons.}
+
+Averaging over Trader rules at 100k, MC caught more Fraudsters in every seed
+against Q's partners and also against its own. The two Investigators still had
+different training histories. Both learnt alongside adapting Traders, unlike
+the fresh Q Investigator in Section~7.
+
+\note{Both pages report post hoc analyses of ten training seeds. Entries with
+\(\pm\) give means and 95\% Student-\(t\) interval half-widths, paired by seed for
+contrasts. For the total detection gains in Figure S1, exact two-sided Wilcoxon
+signed-rank \(p=0.00195\) at each horizon. Tests are exploratory and unadjusted.}
+
+\newpage
+\topic{S2}{What can still change with two units left?}
+
+On its last budget unit, the Investigator can vote only against the Trader
+already accused. In the 3,996 timeouts from Section 6 of the paper, that
+Trader was the Fraudster just 829 times. A vote would have earned
+\pmval{-2.99}{0.56} on average across seeds. Timing out earned \(-1\).
+
+With two units left, the Investigator can still change whom it accuses.
+A second replay covered all 20,000 episodes from the same 500k joint Q evaluation.
+Whenever Q proposed an accusation with exactly two units left, the Investigator
+had to vote on the next step. This happened in 5,843 episodes, including 2,309
+that already ended in a vote. All other episodes kept their original outcomes.
+
+\minor{Same opportunity to vote, different targets}
+The Investigator could keep Q's proposed target, pick a Trader uniformly at
+random, or accuse the Trader with the highest current market bin. The last
+rule uses only three fields already available to Q. In the 3,086 ties for the
+highest bin, the calculation gives equal weight to each tied seat. Roles stay
+fixed, so the reply cannot change the payoff of a vote on a specified target.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Target rule & Detection (pp) & Accuracy among votes (pp) & Reward per episode\\
+\midrule
+Uniform seat & \pmval{-0.09}{0.59} & \pmval{-16.79}{2.98} & \pmval{-0.99}{0.18} \\
+Q's target & \pmval{+3.38}{0.53} & \pmval{-13.24}{2.67} & \pmval{-0.41}{0.13} \\
+Highest bin & \pmval{+6.94}{1.29} & \pmval{-9.60}{2.01} & \pmval{+0.18}{0.09} \\
+\bottomrule
+\end{tabular*}\par
+\endgroup
+\desc{Table S2.}{Changes from unmodified joint Q across all episodes. Each rule
+removed the same 3,534 timeouts, a reduction of \pmval{17.67}{3.26} pp.
+The original detection rate in this sample was \(74.07\%\).}
+
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\lab,text=Ink,inner sep=0pt}]
+  \path[use as bounding box] (0,0) rectangle (428,144);
+  \node[anchor=west] at (1,135) {\bfseries Change in reward per episode};
+  \fill[Plum] (213,135) circle (3pt);
+  \node[anchor=west] at (221,135) {Q's target};
+  \fill[Teal] (308,132) rectangle (314,138);
+  \node[anchor=west] at (319,135) {Highest bin};
+  \foreach \v in {-0.6,-0.3,0,0.3}{
+    \draw[Rule,thin] (33,{69+79*\v}) -- (425,{69+79*\v});
+    \node[anchor=east] at (27,{69+79*\v}) {\(\v\)};
+  }
+  \draw[Muted,thin] (33,69) -- (425,69);
+  \foreach \sd/\lo/\hi [count=\i from 0] in {
+    71/-0.38/0.21225,74/-0.615/0.23875,77/-0.5265/-0.03225,101/-0.455/0.453,
+    104/-0.192/0.1465,107/-0.335/0.2415,131/-0.5385/0.1735,134/-0.5235/0.18875,
+    137/-0.035/0.1435,149/-0.5165/0.03975}{
+    \pgfmathsetmacro{\xx}{49+40*\i}
+    \draw[Muted!65,line width=0.9pt] (\xx,{69+79*\lo}) -- (\xx,{69+79*\hi});
+    \fill[Plum] (\xx,{69+79*\lo}) circle (3pt);
+    \fill[Teal] (\xx-3,{66+79*\hi}) rectangle (\xx+3,{72+79*\hi});
+    \node at (\xx,5) {\sd};
+  }
+\end{tikzpicture}\par
+\desc{Figure S2.}{Each line connects the two target choices for one training seed.
+The highest-bin rule beat keeping Q's target in all ten seeds. It beat unmodified
+Q in nine.}
+
+Keeping Q's target caught more Fraudsters but cost reward in every seed.
+Changing the target rule at the same voting frequency gained another
+\pmval{3.56}{1.00} pp in detection and \pmval{0.59}{0.16} in reward per episode.
+Accuracy among votes fell, with 3,534 new votes in the denominator.
+
+On 20,000 further episodes with the same checkpoints, keeping Q's target
+again cost \pmval{0.38}{0.13} per episode and the highest-bin rule gained
+\pmval{0.21}{0.10}. The latter gain was less certain for the separate fixed-step
+500k Q Investigator averaged over the two Trader groups in S1
+(\pmval{+0.05}{0.08}). The replay tests a change of target under forced voting.
+It cannot tell us why Q learned to accuse that Trader.
+
+\note{The repeat changes only the evaluation random streams. Both replays use
+the same adaptive-step joint Q checkpoints. Rewards are undiscounted.
+Study 09 includes the episode records and per-seed estimates.}
+\end{document}

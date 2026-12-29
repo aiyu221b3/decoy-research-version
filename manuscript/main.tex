@@ -1,0 +1,540 @@
+% !TeX program = pdflatex
+% From the repository root: latexmk -cd -pdf -outdir=build manuscript/main.tex
+% To refresh the preview: cp manuscript/build/main.pdf manuscript/main.pdf
+% This is the single-column writing draft. Search for "% Draft" to expand it.
+% Keep the figure order: the overview refers to the other five by number.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.5in,top=0.75in,bottom=0.75in,
+            headheight=22pt,headsep=14pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage{mathtools}
+\usepackage{libertinus}
+\ifPDFTeX
+  \usepackage{libertinust1math}
+\fi
+% Some Type 1 releases of Inter also change the roman family.
+\let\BodySerif\rmdefault
+\usepackage[scaled=0.90,semibold]{inter}
+\let\rmdefault\BodySerif
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,booktabs,multirow}
+\usepackage{caption,placeins}
+\usepackage{needspace}
+\usepackage{titlesec,fancyhdr}
+\usepackage[round,authoryear]{natbib}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+% Resolve assets from either manuscript/ or the repository root.
+\newcommand{\paperroot}{}
+\IfFileExists{tables/table1_main_500k.tex}{}{\renewcommand{\paperroot}{manuscript/}}
+\graphicspath{{\paperroot figures/paper/inter/}}
+\definecolor{Ink}{HTML}{26232C}
+\definecolor{AccentPlum}{HTML}{563D82}
+\definecolor{LinkTeal}{HTML}{166876}
+\definecolor{Muted}{HTML}{635D70}
+\definecolor{RuleGray}{HTML}{D0CCD8}
+\definecolor{RowTint}{HTML}{F3F1F8}
+\hypersetup{
+  pdftitle={Decoy: When Accusations Crowd Out Decisions in Multi-Agent Reinforcement Learning},
+  pdfauthor={Ayushi Bhattacharya},
+  colorlinks=true,linkcolor=LinkTeal,citecolor=LinkTeal,urlcolor=LinkTeal,
+  bookmarksnumbered=true
+}
+
+\captionsetup{font=footnotesize,labelfont={sf,bf,color=AccentPlum},labelsep=period,
+              justification=raggedright,singlelinecheck=false,skip=5pt}
+\captionsetup[table]{position=top}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\textfloatsep}{8pt plus 3pt minus 3pt}
+\setlength{\intextsep}{8pt plus 3pt minus 2pt}
+\setlength{\floatsep}{8pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.83}
+\renewcommand{\textfraction}{0.09}
+\renewcommand{\floatpagefraction}{0.70}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+\titleformat{\section}{\large\sffamily\bfseries\color{AccentPlum}}
+  {\color{AccentPlum}\thesection}{0.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{Ink}}
+  {\color{AccentPlum}\thesubsection}{0.65em}{}
+\titlespacing*{\section}{0pt}{10pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\linespread{0.99}
+% Reserve space for a section heading, its first subheading and opening lines.
+\AddToHook{cmd/section/before}{\Needspace{4\baselineskip}}
+\setlength{\parindent}{1.15em}
+\setlength{\bibsep}{1.5pt plus 1pt}
+\renewcommand{\bibfont}{\linespread{1}\footnotesize}
+\urlstyle{same}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\textcolor{AccentPlum}{\textbf{Decoy}}\quad
+              \textcolor{Muted}{When Accusations Crowd Out Decisions}}
+\fancyhead[R]{\footnotesize\sffamily\textcolor{Muted}{Preprint\quad\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{firstpage}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\footnotesize\sffamily\textcolor{Muted}{\thepage}}}
+
+\begin{document}
+\thispagestyle{firstpage}
+% Keep the centred title without the extra vertical space of the center environment.
+\vspace*{6pt}
+\begingroup\centering
+  {\fontsize{20}{23}\selectfont\bfseries
+    \textcolor{AccentPlum}{Decoy:} When Accusations Crowd Out Decisions\\
+    in Multi-Agent Reinforcement Learning\par}
+  \vspace{9pt}
+  {\sffamily\bfseries Ayushi Bhattacharya\par}
+  \vspace{2pt}
+  
+  {\small\sffamily
+    \textcolor{Muted}{December 2026\quad\textperiodcentered}\quad
+    \href{https://github.com/aiyu221b3/decoy-research-version}%
+         {github.com/aiyu221b3/decoy-research-version}\par}
+\endgroup
+
+
+\section*{Abstract}
+\begingroup
+\linespread{1}\fontsize{9.5}{11.5}\selectfont
+\noindent
+An agent working to divide a finite budget between gathering evidence and committing to a decision could continue seeking information
+to avoid the cost of incorrect commitments. This trade-off is investigated in Decoy, a compact multi-agent, hidden-role game in which an Investigator must identify a Fraudster among three Traders. 
+The Investigator observes noisy market signals and can educe responses through accusations drawn from the same finite budget as the final vote. A Fraudster identification accuracy of $92.76\%$ is attained among cast votes averaged across seeds after 500,000 episodes of joint tabular Q-learning, yet $19.56\%$ of episodes ended in timeouts. 
+In a separate behavioural analysis, accusations consumed an average of $9.24$ of the ten available budget units in timed-out episodes.
+Learning algorithms were independently varied in a factorial experiment across ten seeds to examine the influence of the learning rule. After $100,000$ training
+episodes, replacing Investigator Q-learning with constant-step Monte Carlo control increased the overall identification rate by $19.91$ percentage points and reduced
+timeouts by $15.05$ percentage points, averaged across both Trader learning rules. Approximately two-thirds of the identification gain could 
+be attributed to an increased frequency of voting, while the remainder corresponds to the improved accuracy among votes. The findings show the importance of
+distinguishing an agent's ability to make accurate decisions from its capacity to reach them under resource constraints.
+\par\endgroup
+
+\section{Introduction}\label{sec:intro}
+With only a single budget unit remaining, the Investigator can choose to vote against the accused Trader. Another accusation then
+evokes a reply from its target and leaves no budget to act on it.
+
+
+\begin{figure}[!htbp]
+  \centering
+  \captionsetup{font=small}
+  \includegraphics[width=\linewidth]{paper_fig00_overview.pdf}
+  \caption{\textbf{The Decoy game and study design.}
+    Both learners encode budgets of three or more with the same budget value.
+    The loop denotes repeated accusations, which can occur across different
+    observation keys. The right panel separates the 500k outcomes from the
+    Investigator main effect in the 100k crossover.}
+  \label{fig:overview}
+\end{figure}
+\clearpage
+
+When can an agent stop gathering evidence when both it and the agents supplying it are learning at the same time? In Decoy (Fig.~\ref{fig:overview}), 
+an Investigator has to identify the Fraudster among three Traders using noisy market signals and responses to accusations. The Investigator
+is given a shared ten-unit budget for observing, accusing and voting. An accusation determines the Trader whom it may vote against. 
+
+After $500,000$ episodes of joint tabular Q-learning, the Investigator identified the Fraudster in $74.64\%$ of evaluation episodes, averaged across ten seeds. 
+In that evaluation, timeouts were over three times as frequent as incorrect votes ($19.56\%$ versus $5.81\%$). Against the same Traders operating with their 
+policies frozen, a model-informed rule using the Investigator's observation key identified the Fraudster in $95.82\%$ of episodes.
+
+In cross-play, each of the ten Investigators timed out more often against its own training partners than against the other nine Trader groups taken on average. In a separate $2\times2$ experiment,
+Investigator and Trader learning rules were varied independently, and after $100,000$ episodes, replacing Investigator Q-learning with constant-step Monte Carlo control raised the 
+overall detection rate by $19.91$ percentage points, averaged across both Trader rules. More frequent voting accounted for $13.57$ percentage points of this gain.
+
+\section{Related work}\label{sec:related}
+\subsection{Hidden role games}
+
+In Decoy, protecting the opportunity to vote itself stands as part of the decision problem. It links role inference to sequential sampling \citep{fudenberg2018speed} and classification with costly 
+features \citep{janisch2020costly}, with the added complication that the source of evidence decides the response. 
+DeepRole uses public actions in Avalon to uncover hidden allegiances \citep{serrino2019deeprole}. In Hidden Agenda,
+players can vote or abstain during a dedicated phase for voting \citep{kopparapu2022hidden}. 
+
+\subsection{Partial observability}
+
+Different histories can produce the same observation yet favour different actions \citep{singh1994learning,mccallum1995utile}. \citet{allen2024lambda} 
+use the disagreement between value estimates computed with different trace parameters to detect partial observability. In finite-horizon tasks, the time remaining 
+can help differentiate between such histories \citep{pardo2018timelimits}. Decoy encodes budgets of three to ten units identically, but distinguishes one unit from two. 
+The Investigator can consequently tell when a single paid action remains. 
+
+\subsection{Non-stationarity and co-adaptation}
+
+With other agents learning, the distribution of outcomes following an action can alter \citep{foerster2017stabilising,papoudakis2019nonstationarity}.
+\citet{lanctot2017unified} compare the policies trained together with the ones paired across runs. In cooperative settings,
+independently trained partners may struggle with coordination \citep{hu2020otherplay}. In Decoy, the Traders have distinct
+incentives, and whether playing against familiar Traders can place the Investigator at a disadvantage is studied.
+ 
+\section{The Decoy environment}\label{sec:environment}
+\subsection{The Game and its players}
+At reset, the roles of Innocent, Fraudster, and Trickster are randomly assigned to three seats.
+All three Traders act in the market before the Investigator observes the new readings and takes an action in each round. 
+The \textit{Investigator} endeavours to identify the Fraudster from the noisy market readings and responses. The \textit{Innocent Trader}
+tries to protect itself and survive through the run without being falsely voted against. The \textit{Fraudster} is a deceptive agent, and it avoids capture, even lowering
+its signal intensity at lower profits to both avoid getting caught and because it gains more when there's more scope to. The
+\textit{Trickster} follows a heuristic in addition to learning. Its incentives favour the historically successful side more.
+
+
+\Needspace{7\baselineskip}
+
+\subsection{Stochastic market dynamics}
+
+A Trader's latent signal consists of an Ornstein--Uhlenbeck process \citep{uhlenbeck1930brownian} discretised by Euler--Maruyama \citep[Eq.~(4.3)]{higham2001algorithmic}.
+With independent standard normal shocks, the public reading and latent state progress as
+\begin{align}
+  X_{i,t+1} &= X_{i,t}+\theta(\mu_i-X_{i,t})\Delta t
+             +\sigma\sqrt{\Delta t}\,\xi_{i,t}, \label{eq:market}\\
+  Y_{i,t+1} &= a_{i,t}X_{i,t+1}+s_{i,t+1}\eta_{i,t+1}. \label{eq:signal}
+\end{align}
+The latent state is initialised at \(X_{i,0}=\mu_i\) with \(\mu_i=1\) for the Fraudster and zero for the others. 
+The remaining parameter values are fixed at \(\theta=0.3\), \(\sigma=1\) and \(\Delta t=0.01\).
+Conceal, normal and signal set \(a_{i,t}\) to \(0.5\), \(1\) and
+\(1.5\), respectively. Furthermore, focusing halves the noise standard deviation \(s_{i,t+1}\) from \(0.5\)
+to \(0.25\) for a single Trader's next reading.
+
+\subsection{Investigation and social responses}
+
+Observing, accusing and voting each cost one of ten units. Observing updates
+a Trader's inspection record. Accusing involves setting the only legal vote target
+and obtaining a reply, even on the last unit. The accused Trader is able to choose from
+remaining neutral, defending itself or another Trader, or accusing or supporting another Trader. Voting
+terminates the episode, as does exhausting the budget without voting (a timeout). An
+additional two free focus charges allow at most twelve decisions, and so the 20-tick limit is never reached.
+
+\subsection{Rewards and incentives}
+
+The Investigator doesn't receive an intermediate reward and incurs a smaller
+penalty for timing out than for either incorrect vote.
+
+{\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.16}
+\arrayrulecolor{RuleGray}
+\par\medskip\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcccc@{}}
+\toprule
+\multicolumn{2}{@{}l}
+{\sffamily\bfseries\color{AccentPlum}Base terminal reward} &
+\multicolumn{3}{c}
+{\sffamily\bfseries\color{AccentPlum}Trader caught} & \\
+\cmidrule(lr){3-5}
+\textbf{Role} & \textbf{Commitment} & \textbf{Fraudster} &
+\textbf{Innocent} & \textbf{Trickster} & \textbf{Timeout} \\
+\midrule
+Investigator & --- & \(+10\) & \(-10\) & \(-3\) & \(-1\) \\
+Innocent     & --- & \(+5\)  & \(-10\) & \(+1\) & \(0\) \\
+Fraudster    & --- & \(-10\) & \(+10\) & \(+2\) & \(+1\) \\
+\midrule
+Trickster & Uncommitted        & \(+1\) & \(+1\) & \(0\)  & \(0\) \\
+          & Backs Investigator & \(+5\) & \(-5\) & \(-5\) & \(0\) \\
+          & Backs Fraudster    & \(-5\) & \(+5\) & \(-5\) & \(0\) \\
+\bottomrule
+\end{tabular*}\par
+\arrayrulecolor{black}
+\medskip}
+
+The Fraudster also earns \(0\), \(0.35\) or \(0.70\) every market tick for conceal, normal or signal, respectively.
+After 2,000 episodes, Trickster backs the leading side on its first reply if \(p\geq0.60\) and \((p-0.5)R\geq10\), where \(p\) weights overall
+and recent win shares among decisive outcomes by \(0.35\) and \(0.65\) (last 500), and \(R\) counts remaining training episodes. It loses a point
+per episode in which it is accused. At every hundred training episodes, an uncommitted Trickster also receives a bonus
+which is twice the mean of the last 100 available binary entropies of the total Investigator win share. Commitment resets in every episode.
+\section{Learning and experimental protocol}\label{sec:protocol}
+\subsection{Observation representation}
+
+Tabular learning allows us to look over the values assigned to
+voting and accusing at individual observations and identify
+the keys the Investigator had never encountered during training.
+
+Let \(D\) map readings below \(-0.4\), within \([-0.4,0.4]\) and above
+\(0.4\) to \(-1,0,1\), respectively. The Investigator's 15-field key is thus,
+\begin{equation}
+  z_t=\bigl((D(Y_{i,t}),v_{i,t},D(\bar Y_{i,t}))_{i=0}^{2},
+        k_t,j_t,c_t,\min(b_t,3),f_t,h_t\bigr).
+  \label{eq:key}
+\end{equation}
+Here \(v_{i,t}\) records inspection status and \(\bar Y_{i,t}\) stores the mean of the last five available market readings, or all if the readings are fewer. The remaining fields contain the latest
+reply kind and target, standing accusation, clipped budget, remaining focus charges and the seat focused for the current reading.
+
+\subsection{Learning rules}
+For a trajectory of length \(T\), both learners use \(Q(z_t,a_t)\leftarrow Q(z_t,a_t)+\alpha_t[y_t-Q(z_t,a_t)]\).
+One-step Q-learning and every-visit Monte Carlo (MC) use different targets \citep{watkins1992qlearning,sutton2018reinforcement}.
+\begin{align}
+  y_t^{\mathrm Q} &=
+    \begin{cases}
+      r_{t+1}, & \text{if the transition ends the episode},\\
+      r_{t+1}+\gamma\max_{a'\in\mathcal A_{\mathrm{legal}}(z_{t+1})}
+        Q(z_{t+1},a'), & \text{otherwise},
+    \end{cases} \label{eq:q-target}\\
+  y_t^{\mathrm{MC}} &= G_t=\sum_{k=t}^{T-1}\gamma^{k-t}r_{k+1}.
+    \label{eq:mc-target}
+\end{align}
+The values are initialised at zero, and a far-sighted discount factor of \(\gamma=0.99\) is used. After each episode,
+Q-learning processes transitions in chronological order while MC does it in reverse. A reply transition
+ends at the same Trader's next reply or at the end of the episode. All the Trader roles maintain separate market and reply tables.
+
+Exploration samples in a uniform way among legal actions or ties among legal 
+maximisers are broken uniformly. Over the first \(80\%\) of the planned training run, \(\epsilon\) is annealed linearly
+from \(0.10\) for the Investigator and \(0.20\) for the Traders to \(0.02\) and then remains fixed. The step size changes by 0.005 when mean Investigator rewards across successive 100-episode windows have a difference of more than 0.10, increasing when rewards start decreasing by more than 0.10. In the main joint and fresh Q runs
+the Investigator's step size starts at \(0.10\) and adapts within \([0.03,0.12]\) based on the recent rewards. Against scripted Traders, Q uses
+\(\alpha=0.10\) and MC the reciprocal visit count. \(\alpha=0.10\) is fixed throughout \(2\times2\) crossover.
+
+\subsection{Evaluation and inference}
+Learned policies are frozen and evaluated with \(\epsilon=0\) and random tie-breaking over
+\(10{,}000\) episodes per seed in \cref{tab:main500k} and \(5{,}000\) in \cref{tab:crossover100k}.
+Let \(F\) be the fraction of episodes ending in a Fraudster catch,
+\(\mathrm{TO}\) the timeout fraction and \(C\) the catch fraction among votes.
+For each seed with a minimum of one vote,
+\begin{equation}
+  F=(1-\mathrm{TO})C. \label{eq:catch}
+\end{equation}
+Each rate per seed is then computed before averaging over ten training seeds \citep{henderson2018matters,agarwal2021statistical,patterson2024empirical}.
+Means and 95\% Student-\(t\) interval half-widths across seeds are reported, paired by seeds for contrasts. Two-sided paired \(t\)-tests are used, with
+selected contrasts checked using exact Wilcoxon signed-rank tests. Unless stated otherwise, \(p\)-values remain unadjusted.
+
+\section{Co-adaptation and strategic specificity}\label{sec:gap}
+\subsection{Stationary competence and the joint-learning gap}
+In our run against scripted Traders, Q-learning and MC reached detection rates of \(99.66\%\) and \(99.83\%\) respectively.
+Every scripted response type uniquely identified the accused role. After joint Q-learning,
+Fraudster detection reached \(74.64\%\). A fresh Q Investigator trained against the same frozen final Traders reached
+\(90.79\%\), a gain of \(16.16\pm2.26\) percentage points (pp) over joint Q (\cref{tab:main500k}).
+
+\input{\paperroot tables/table1_main_500k.tex}
+
+\subsection{Available information and learned performance}
+How far can the Investigator get if it uses only this observation key?
+A rule using an approximate likelihood model with known game parameters and the key's 
+market and inspection bins reached \(95.82\pm0.67\%\) detection without having to read hidden roles 
+or social replies. For each Trader, the rule compares the likelihoods of its market and available inspection bins under Fraudster and non-Fraudster models, weighting the three market actions equally.
+
+This illustrates an attainable performance with the key given the knowledge of the game parameters.
+The rules in \cref{fig:gap} also differ in their way of accumulating evidence
+and choosing inspections, so the gaps cannot isolate the cost of memory loss.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=6in,trim=0bp 2bp 0bp 12bp,clip]{paper_fig01_gap_and_decomposition.pdf}
+  \caption{\textbf{Learning trajectories and detection gaps.}
+    (a) Greedy evaluations at six checkpoints. (b) Each dot represents a seed.
+    The continuous rule reached \(99.91\%\) in (b) (2,000 episodes per seed)
+    and \(99.96\%\) in (a) and \cref{tab:main500k} (10,000 per seed).
+    BR denotes a fresh learner trained against frozen Traders.
+    The 63.9\% share is descriptive and depends on the order of comparisons.}
+  \label{fig:gap}
+\end{figure}
+
+\FloatBarrier
+\subsection{Partner-specific and temporal cross-play}
+
+Each final Investigator was paired with all ten final Trader groups
+\citep[cf.][]{lanctot2017unified}, evaluating 5,000 episodes per pair. 
+Each Investigator caught fewer Fraudsters and timed out more
+against its own training partners than against the other nine groups on
+average. Mean within-row differences were \(-3.19\pm1.16\) pp
+for detection, \(+3.20\pm1.29\) pp for timeouts and \(-0.27\pm0.67\) pp
+for correctness among votes (\cref{fig:crossplay}). The columns of the cross-play matrix 
+were permuted since rows share opponents. For both \(F\) and \(\mathrm{TO}\),
+the original pairing gave the biggest absolute difference between diagonal and
+off-diagonal means among all \(10!\) assignments, with no ties.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=5.5in,trim=0bp 4bp 0bp 14bp,clip]{paper_fig02_crossplay_and_red_queen.pdf}
+  \caption{\textbf{Changing the opponents while holding the Investigator fixed.}
+    (a) Outlined cells pair policies trained together. (b) Each row
+    contributes one difference. (c) Curves use 10k Traders as the
+    reference. The final catch annotation compares 500k with 250k Traders.}
+  \label{fig:crossplay}
+\end{figure}
+
+The 500k Investigator was held fixed and the Trader checkpoint was varied
+(1,000 episodes per pair) within each seed. Detection fell by \(3.23\pm2.56\) pp 
+from 250k to 500k Traders. The progression was non-monotonic, and the interval
+for the change from 10k to 500k Traders included zero (\(-1.95\pm2.41\) pp).
+
+\subsection{Unilateral adaptation}
+
+Starting from the 500k joint checkpoint, one learner was replaced at
+a time with the others left frozen. Detection changed by \(+15.12\pm2.80\) pp for a fresh Investigator and
+\(-2.80\pm2.64\) pp for a fresh Fraudster after 250k training episodes, relative
+to the original joint checkpoint. Both used the first half of their corresponding 500k exploration schedules. The Fraudster
+run was stopped after inspection of interim results, making the comparison exploratory.
+\FloatBarrier
+
+\section{Why does joint Q time out}\label{sec:timeouts}
+\subsection{Repeated accusations and budget exhaustion}
+
+We ran a separate evaluation of 2,000 episodes per seed, and all 3,996 episodes which
+ended in timeout under joint Q contained at least two accusations. \(9.24\pm0.31\) 
+of its ten available budget units on accusations were spent by the Investigator,
+compared with \(7.00\pm1.38\) for fresh Q. Moreover, of the accusations
+with a succeeding action in timed-out episodes, \(87.54\%\) were followed
+by \textit{another} accusation under joint Q, pooling transitions across seeds 
+(\cref{fig:timeout}, pooled across seeds).
+
+A vote was completely legal as the last decision in all those timeouts.
+In a post hoc replay, voting against the Trader already accused
+would have caught the Fraudster in 829 of those cases. Averaged across
+seeds, the reward per such vote would have been \(-2.99\pm0.56\), compared with \(-1\) for timing out.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=5.5in,trim=0bp 5bp 0bp 13bp,clip]{paper_fig03_timeout_mechanism.pdf}
+  \caption{\textbf{Actions preceding timeout and sensitivity to
+    observation changes.}
+    (a) Transitions conditional on an available next action.
+    (b) Paid actions per timeout. Cross-play uses one shifted
+    Trader group per Investigator. Focus uses a separate allowance.
+    (c) Changes in detection following perturbations of the
+    observation key.}
+  \label{fig:timeout}
+\end{figure}
+
+\subsection{Feature perturbations}
+
+Replacing the present market readings with the middle bin reduced 
+detection by over 50 pp for both of the Q Investigators. Detection was 
+changed by \(-13.46\pm6.33\) pp for fresh Q and \(-1.49\pm3.05\) pp for joint Q
+on clearing inspection records.
+
+Resampling replies from empirical distributions causes reduced detection by
+\(18.33\) and \(5.50\) pp, respectively. However, the frequency of unseen
+observation keys also increased by \(12.16\) and \(14.92\) pp. Uniform tie-breaking
+at these keys complicates attribution of the losses to reply content alone.
+
+\subsection{Value estimates and realised returns}
+The stored value corresponding to each selected action was compared with 
+the discounted return realised from that step,
+\begin{equation}
+  \delta_t^{\mathrm{ret}}=Q(z_t,a_t)-G_t.
+  \label{eq:residual}
+\end{equation}
+
+At 500k, the mean residuals across all steps were
+\(+0.56\pm0.19\) for fixed-step joint Q and \(-0.38\pm0.09\) for an MC Investigator trained with Q Traders.
+For accusations made with at least three budget units remaining in episodes
+subsequently ending in timeout, the respective residuals were \(+7.08\) and \(+6.66\).
+Conditioning on timeouts selects negative realised returns, and limits
+the interpretation of these residuals as evidence of overestimation.
+
+\FloatBarrier
+
+\section{Switching the learning rule}\label{sec:intervention}
+\subsection{Historical opponents and learning rates}
+After 100k episodes, training the Investigator with MC increased
+the detection rate by \(19.91\pm3.89\) pp. Averaging over both Trader 
+learning rules showed a positive difference in \mbox{every seed (\cref{tab:crossover100k})}.
+
+\input{\paperroot tables/table2_crossover_100k.tex}
+
+How much of this gain is then corresponded to voting in a more frequent manner?
+With \(V=1-\mathrm{TO}\), each paired difference was decomposed as
+\(\Delta F=\bar C\Delta V+\bar V\Delta C\), where bars denote averages
+across the two Investigator policies \citep{dasgupta1993rates}.
+Voting more often accounted for \(13.57\pm2.73\) pp and improved accuracy
+among votes for \(6.34\pm1.40\) pp.
+
+Sampling past Trader policies \citep[cf.][]{heinrich2015fsp} and
+using step sizes of \(0.15\) for the Investigator and \(0.025\)
+for the Traders didn't evidently improve on fixed-step joint Q at 100k.
+
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=5.75in,trim=0bp 5bp 0bp 14bp,clip]{paper_fig04_causal_mc_rescue.pdf}
+  \caption{\textbf{Changing the Investigator's learning rule.}
+    (a) Matched 100k runs. (b) Separate 500k runs.
+    (c) Counts include all episodes. The 500k Q/Q bar uses fixed \(\alpha\).}
+  \label{fig:crossover}
+\end{figure}
+
+MC/Q retained its advantage over fixed-step Q/Q at 500k (\cref{fig:crossover}).
+But, Fraudster concealment fell from \(26.53\%\) to \(5.83\%\) of market ticks.
+Against the same frozen joint Q Traders, MC beat fresh Q by \(2.18\pm1.54\)~pp in detection (post hoc, 5,000 episodes
+per seed). Once ready, a frozen Trader group was sampled with probability 0.5 from up to 50 snapshots collected every 2,000 episodes. Their training histories differed.
+
+\subsection{Clipped versus Exact Budgets}
+
+After training round of 100,000 episodes per run, with 5,000 evaluation episodes,
+Q-learning showed a decrease in timeouts from \(20.38\pm3.19\%\) in the clipped
+run to \(9.78\pm0.67\%\) in the budget run. Only the Investigator received exact budgets. Votes with three units or more
+remaining increased from \(61.81\%\) to \(85.39\%\) of episodes.
+
+In another replay with 2,000 episodes in a pairing, using exact-budget 
+Q-policy at \(b\geq3\), keeping the clipped-run policy after and its
+Traders throughout, reduced timeouts by \(10.35\pm2.14\) pp.
+
+With exact budgets, MC preserved a \(9.39\pm2.11\) pp detection
+advantage. Of that, \(7.16\) pp was due to improved accuracy
+among votes and \(2.23\) pp to more frequent voting.
+
+\FloatBarrier
+\section{Economic incentives and strategic adaptation}\label{sec:incentives}
+
+The Fraudster signalled on over \(95\%\) of market ticks at 100k
+against both fixed inference rules. Signalling and detection increased with the Fraudster's profit scale
+(\cref{fig:profit}). Any additional market earnings
+outweighed lower terminal payoffs. The Fraudster's mean reward per episode 
+rose by \(0.543\pm0.026\) against the continuous rule and \(0.655\pm0.064\) against the
+three-bin rule relative to initial evaluation.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=6in,trim=0bp 2bp 0bp 15bp,clip]{paper_fig05_incentives_and_surrender.pdf}
+  \caption{\textbf{Fraudster incentives at 100k.}
+    (a,b) All agents retrained at each scale with an adaptive
+    Investigator step size. (c) Only Traders learned against the
+    fixed sequential rules.}
+  \label{fig:profit}
+\end{figure}
+\FloatBarrier
+
+\section{Discussion and limitations}\label{sec:discussion}
+Considering the accuracy among cast votes, would the Investigator have
+benefited from voting on its last budget unit? In a post hoc replay 
+of the \(3{,}996\) joint Q timeouts in \cref{sec:timeouts}, a vote was
+legal at every final decision. If the last action of the Investigator had been
+replaced with a vote against the Trader already accused, the Fraudster would
+have been detected in \(829\) cases. Averaged across seeds, the reward per
+such vote would have been \(-2.99\pm0.56\), compared with \(-1\) for timing out.
+Consequently, detection would have improved at the expense of reward.
+
+The Investigator could change whom it accused in the crossover, while the vote target was already fixed in the replay.
+
+Against the same frozen Traders, we observed that MC timed out \(2.39\pm1.19\) pp
+less usually than fresh Q. Accuracy among votes differed by
+\(-0.14\pm0.65\) pp (MC minus fresh Q). Training histories differed.
+The effect of bootstrapping cannot be isolated by the crossover. MC uses the
+return realised under the training policy and also changes the credit
+horizon and the order of updates \citep[cf.][]{amiranashvili2018td}. 
+
+The Q Investigator voted earlier with exact budgets. Voting accuracy dropped by \(5.42\pm3.35\) pp. The change in detection for that was inconclusive
+(\(+4.29\pm5.75\) pp).
+
+For Q-learning, encoding remaining budget exactly increased unseen
+observation lookups from \(1.73\%\) to \(11.09\%\).
+The finer representation thus came with reduced table
+coverage, complicating the assignment of these changes to
+budget information alone.
+
+These findings concern one game and ten seeds.
+
+\section{Conclusion}\label{sec:conclusion}
+
+With a single remaining budget unit, the Investigator can still vote against the accused Trader. Though, it becomes too late to accuse a different Trader and vote against them. At 100k, the MC Investigator voted more and with a greater accuracy under both Trader learning rules. Evaluating only the votes cast would have possibly overlooked the larger contribution, which comes from clipped budgets, to the gain in detection.
+
+\FloatBarrier
+\bibliographystyle{\paperroot decoynat}
+\bibliography{\paperroot references}
+
+\end{document}
+
